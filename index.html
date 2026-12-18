@@ -292,12 +292,15 @@
 				return;
 			}
 			function fn_bc_send(objbtn) {
-				const raw = $("#ytid").value.trim();
+				let raw = $("#ytid").value.trim();
+				raw = raw.replace(/^\[([^\]]+)\]\([^)]+\)$/, "$1").replace(/^https?,\s*:\/\//i, "https://");
 				let id = raw;
 				try {
 					const u = new URL(raw);
 					id = u.searchParams.get("v") || u.pathname.split("/").filter(Boolean).pop() || raw;
-				} catch (e) {}
+				} catch (e) {
+					id = raw.replace(/^.*youtu\.be\//i, "").split(/[?&#]/)[0];
+				}
 				params.ytid = id;
 				params.cmd = objbtn.value;
 				if (params.ytid.length > 0 && params.cmd.length > 0) {
