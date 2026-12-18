@@ -293,23 +293,18 @@
 			}
 			function fn_bc_send(objbtn) {
 				const raw = $("#ytid").value.trim();
-                const ids = raw.split(/[\\s,;]+/).filter(Boolean).map(v => {
-                  try {
-                    const u = new URL(v.includes("://") ? v : "https://" + v);
-                    return u.searchParams.get("v") || u.pathname.split("/").filter(Boolean).pop() || v;
-                  } catch(e) { return v; }
-                });
-                params.ytid = ids.join(",");
-                $("#ytid").value = raw;
-				$("#ytid").value = params.ytid;
+				let id = raw;
+				try {
+					const u = new URL(raw);
+					id = u.searchParams.get("v") || u.pathname.split("/").filter(Boolean).pop() || raw;
+				} catch (e) {}
+				params.ytid = id;
 				params.cmd = objbtn.value;
-				if (0 < params.ytid.length && 0 < params.cmd.length) {
+				if (params.ytid.length > 0 && params.cmd.length > 0) {
 					bc.postMessage(JSON.stringify(params));
 					console.log("Message Sent: " + JSON.stringify(params));
 				} else {
-					console.log("Error: Invalid YouTube URL");
-					$("#message_error").textContent =
-						"YouTubeのURLを入力してください";
+					$("#message_error").textContent = "YouTubeのURLを入力してください";
 				}
 				return;
 			}
