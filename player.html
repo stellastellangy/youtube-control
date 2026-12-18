@@ -379,7 +379,7 @@
 					fn_bc_ready_reset(); // Reset Errors
 					// player.cueVideoById(id, 0);  // Cue a single video But Do _NOT_ Start Playing It
 					// player.loadVideoById(id, 0);  // Loads a single video and Starts Playing It
-					player.loadPlaylist(id, 0, 0); // Loads List of Videos (array or comma-separated string) and Starts Playing It
+					player.loadVideoById(id, 0); // Loads a single video and starts playing it
 					state.ytid = id;
 					fn_bc_update_set();
 					return;
