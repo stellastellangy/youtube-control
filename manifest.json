@@ -12,7 +12,8 @@
     "https://m.youtube.com/*"
   ],
   "action": {
-    "default_title": "YouTube Remote"
+    "default_title": "YouTube Remote",
+    "default_popup": "popup.html"
   },
   "options_page": "controller.html"
 }
