@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Main Screen Remote",
+  "version": "1.0.0",
+  "description": "Control a normal YouTube tab from a separate controller window.",
+  "permissions": [
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "action": {
+    "default_title": "YouTube Remote"
+  },
+  "options_page": "controller.html"
+}
